@@ -1,12 +1,12 @@
 <?php
 $host = 'localhost';
 $dbname = 'mailbox';
-$username = 'root'; // Usuario por defecto en XAMPP
-$password = '';     // Sin contraseña por defecto en XAMPP
+$db_user = 'root'; // Usuario por defecto en XAMPP
+$db_pass = '';     // Sin contraseña por defecto en XAMPP
 
 try {
     $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
-    $pdo = new PDO($dsn, $username, $password, [
+    $pdo = new PDO($dsn,$db_user, $db_pass, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
     ]);

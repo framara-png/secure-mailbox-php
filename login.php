@@ -17,7 +17,7 @@ if(isset($_POST['login'])) {
 if(empty($username) || empty($password)){
 $msg = 'insert user and pass';
 }else {
-    $query = "SELECT nick, password FROM cliente WHERE nick = :username";
+    $query = "SELECT id, nick, password FROM utenti WHERE nick = :username";
 
     
 $check = $pdo->prepare($query);
@@ -25,13 +25,15 @@ $check->bindParam(':username',$username, PDO::PARAM_STR);
 $check->execute();
 
 $user = $check->fetch(PDO::FETCH_ASSOC);
-
-if(!$user || password_verify($password,$user['password'])===false){
-    $msg = "credenziali errate"; 
+/*  esto es un fallo que podemos encontrr mucho mas de lo que se crees, sa pajina no tiene un limite de peticiones que se pueden enviar en un intervallo de tiempo es muy facil deducir el nombre de un usuario con un simple ataque de dictionario */ 
+if(!$user){
+    $msg = "user errato"; 
+} else if (password_verify($password,$user['password'])===false) {
+$msg = "password errata";
 }else {
     session_regenerate_id();
 $_SESSION['session_id'] = session_id();
-$_SESSION['session_user'] = $user['nick'];
+$_SESSION['session_user'] = $user['id'];
 
 header('Location: mailbox.php'); 
 exit; 
