@@ -13,7 +13,7 @@ exit;
 if(isset($_POST['login'])) {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '' ;
-}
+
 if(empty($username) || empty($password)){
 $msg = 'insert user and pass';
 }else {
@@ -39,5 +39,17 @@ header('Location: mailbox.php');
 exit; 
 }
 } 
-
+}
  ?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registrazione</title>
+</head>
+<body>
+    <p><?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') ?></p>
+    <p><a href="registro.html">Torna alla registrazione</a> | <a href="login.html">Vai al login</a></p>
+</body>
+</html>
